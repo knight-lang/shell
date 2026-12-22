@@ -116,9 +116,9 @@ compare () case $1 in
 	# Compare strings. According to POSIX, `[` doesn't need to support
 	# lexicographical string comparisons; the correct way to do it is via
 	# `expr`'s `<` operator, with a noninteger character prepended to ensure
-	# that they won't be treated as integers.
+	# that they won't be treated as integers. Also note `LC_COLLATE` was
+	# exported in the `knight` file's setup section, which impacts this.
 	s*)
-		# TODO: how does `LC_ALL` and co factor into this?
 		if to_str "$2"; expr "a${1#s}" \< "a$Reply" >/dev/null; then
 			Reply=-1
 		else

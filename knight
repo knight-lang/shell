@@ -77,6 +77,7 @@ readonly EXEC_SEP="$(printf \\034)" # 034 is "File separator"
 ## Ensure `a-z`, `0-9`, etc when parsing are POSIX compliant. Without this, it's
 # actually entirely implementation defined what `a-z` means.
 readonly LC_COLLATE=POSIX
+export LC_COLLATE # So that `expr` in `compare` is usable
 
 # Used in error messages
 readonly SCRIPT_NAME=${0##*/}
